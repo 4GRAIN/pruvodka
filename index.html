@@ -77,6 +77,8 @@
       <div class="field"><label for="abrazivo">brusivo / poměr</label><input id="abrazivo" placeholder="F60, B134, mix, 4:1" autocomplete="off"></div>
       <div class="field"><label for="leskpred">lesk před · po</label><input id="leskpred" inputmode="decimal" placeholder="před"><input id="leskpo" placeholder="po (nebo 4:1)" autocomplete="off" style="margin-left:8px"></div>
       <div class="field"><label for="leptani">leptání</label><input id="leptani" inputmode="numeric" placeholder="–"><span class="unit">×</span></div>
+      <!-- 14. 12. (Petr): čas leptání — jen údaj k částce za leptání, cena se z něj nepočítá; „10+15“ = dvě leptání -->
+      <div class="field"><label for="leptanicas">čas leptání</label><input id="leptanicas" placeholder="–" autocomplete="off"><span class="unit">min</span></div>
       <div class="field"><label for="sprej">oprava sprej</label><input id="sprej" inputmode="numeric" placeholder="–"><span class="unit">míst</span></div>
       <div class="field"><label for="tukani">ťukání</label><input id="tukani" inputmode="decimal" placeholder="–"><span class="unit">cm</span></div>
       <div class="field"><label for="zavareni">zavaření</label><input id="zavareni" inputmode="decimal" placeholder="–"><span class="unit">cm</span></div>
@@ -162,7 +164,7 @@
     if (v("maskovani")) r.push("maskování: " + v("maskovani") + " hod");
     if (velikost) r.push("Velikost: " + velikost);                                   // cena.py řádek Velikost (ceník PÍSKOVÁNÍ, 13. 11.)
     if (velikost || v("abrazivo")) r.push("pískování: " + (v("abrazivo") || velikost + " forma"));
-    [["leptani", "leptání", "×"], ["sprej", "oprava sprej", " míst"], ["tukani", "ťukání", " cm"], ["zavareni", "zavaření", " cm"], ["rozlesteni", "rozleštění", " cm"], ["kresleni", "kreslení/retuš", " cm"], ["dezen", "nový dezén", ""]]
+    [["leptani", "leptání", "×"], ["leptanicas", "čas leptání", " min"], ["sprej", "oprava sprej", " míst"], ["tukani", "ťukání", " cm"], ["zavareni", "zavaření", " cm"], ["rozlesteni", "rozleštění", " cm"], ["kresleni", "kreslení/retuš", " cm"], ["dezen", "nový dezén", ""]]
       .forEach(function (f) { if (v(f[0])) r.push(f[1] + ": " + v(f[0]) + f[2]); });
     if (v("leskpred") || v("leskpo")) r.push("Lesk před: " + (v("leskpred") || "–") + " · po: " + (v("leskpo") || "–"));
     if (v("hodiny") || lidi) r.push("Hodiny cca: " + (v("hodiny") || "–") + " · lidí: " + (lidi || "–"));
@@ -194,7 +196,7 @@
   // po odeslání: při návratu do průvodky se spodek vyčistí, hlavička (INT/EXT, datum, firma) zůstane (Petr 20. 10.)
   var odeslano = false;
   function vycistiSpodek() {
-    ["forma", "kavity", "co", "maskovani", "abrazivo", "leptani", "sprej", "tukani", "zavareni", "rozlesteni", "kresleni", "dezen", "leskpred", "leskpo", "hodiny", "pozn"].forEach(function (id) { document.getElementById(id).value = ""; });
+    ["forma", "kavity", "co", "maskovani", "abrazivo", "leptani", "leptanicas", "sprej", "tukani", "zavareni", "rozlesteni", "kresleni", "dezen", "leskpred", "leskpo", "hodiny", "pozn"].forEach(function (id) { document.getElementById(id).value = ""; });
     velikost = ""; document.querySelectorAll("#velikost button").forEach(function (x) { x.classList.remove("on"); });
     odemkni();
     lidi = "2"; document.querySelectorAll("#lidi button").forEach(function (x) { x.classList.toggle("on", x.dataset.v === "2"); });
